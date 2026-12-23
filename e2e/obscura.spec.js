@@ -385,6 +385,41 @@ test.describe('dashboard, Auditor, graph, and fix preview', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a finding with a missing source reference still opens instead of blanking the page', async ({ page }) => {
+    const errors = trackErrors(page);
+    const result = buildDemoFixture();
+    const target = result.findings.find((finding) => finding.status === 'accepted');
+    delete target.source_reference;
+    const entry = {
+      id: 'scan-missing-ref',
+      savedAt: new Date().toISOString(),
+      profile: { label: 'missing-ref-demo' },
+      score: 25.1,
+      rawTotal: 188.5,
+      rawCount: 10,
+      acceptedCount: 6,
+      correlationCount: 2,
+      pathCount: 2,
+      isTestFixture: true,
+      result,
+    };
+    await page.addInitScript((payload) => {
+      window.localStorage.setItem('obscura.scan-history.v1', JSON.stringify([payload]));
+    }, entry);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.getByTestId('open-past-scans').click();
+    await expect(page.getByTestId('dashboard')).toBeVisible();
+    await page.locator('.side-link', { hasText: 'Exposure map' }).click();
+    await page.waitForTimeout(500);
+
+    await page.locator('.map-tags .tag', { hasText: 'Employer & platform' }).click();
+    await expect(page.getByTestId('finding-panel')).toBeVisible();
+    await expect(page.getByTestId('finding-source')).toHaveText('No source reference recorded');
+    await expect(page.getByTestId('finding-error')).toHaveCount(0);
+    await expect(page.getByTestId('dashboard')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('finding index selects a finding and the back control restores the index', async ({ page }) => {
     const errors = trackErrors(page);
     await openFixtureDashboard(page);

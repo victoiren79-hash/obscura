@@ -1,5 +1,6 @@
 import { useMemo, useEffect, useState } from 'react';
 import AuditorPanel from './AuditorPanel.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
 import ExposureGraph from './ExposureGraph.jsx';
 import FindingPanel from './FindingPanel.jsx';
 import FindingsPage from './FindingsPage.jsx';
@@ -260,9 +261,12 @@ export default function Dashboard({
   const selectedBreakdown = selectedFinding
     ? getContributionBreakdown(selectedFinding, correlations)
     : null;
-  const selectedEvidence = selectedFinding
-    ? evidence.find((item) => item.source_reference === selectedFinding.source_reference) ?? null
-    : null;
+  const selectedEvidence =
+    selectedFinding && typeof selectedFinding.source_reference === 'string'
+      ? evidence.find(
+          (item) => item && item.source_reference === selectedFinding.source_reference,
+        ) ?? null
+      : null;
   const selectedFixed = selectedFinding
     ? fixedFindingIds?.has?.(selectedFinding.id) ?? false
     : false;
@@ -575,20 +579,40 @@ export default function Dashboard({
                     </div>
                     <div className="dossier-slot">
                       {selectedFinding ? (
-                        <FindingPanel
+                        <ErrorBoundary
                           key={selectedFinding.id}
-                          finding={selectedFinding}
-                          findingIndex={selectedIndex}
-                          acceptedFindings={acceptedFindings}
-                          correlations={correlations}
-                          evidenceItem={selectedEvidence}
-                          isFixed={selectedFixed}
-                          allFixed={allFixed}
-                          onToggleFixed={onToggleFixed}
-                          onToggleAllFixed={onToggleAllFixed}
-                          onSelectFinding={onSelectFinding}
-                          onClearSelection={onClearSelection}
-                        />
+                          fallback={
+                            <div className="finding-error" role="alert" data-testid="finding-error">
+                              <strong>This finding could not be displayed.</strong>
+                              <p>
+                                The rest of the assessment is still available. Select another
+                                finding or return to the register.
+                              </p>
+                              <button
+                                type="button"
+                                className="text-button"
+                                onClick={() => onClearSelection?.()}
+                              >
+                                Back to findings
+                              </button>
+                            </div>
+                          }
+                        >
+                          <FindingPanel
+                            key={selectedFinding.id}
+                            finding={selectedFinding}
+                            findingIndex={selectedIndex}
+                            acceptedFindings={acceptedFindings}
+                            correlations={correlations}
+                            evidenceItem={selectedEvidence}
+                            isFixed={selectedFixed}
+                            allFixed={allFixed}
+                            onToggleFixed={onToggleFixed}
+                            onToggleAllFixed={onToggleAllFixed}
+                            onSelectFinding={onSelectFinding}
+                            onClearSelection={onClearSelection}
+                          />
+                        </ErrorBoundary>
                       ) : (
                         <EmptyInspector
                           entries={exposureModel.entries}

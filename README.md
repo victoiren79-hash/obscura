@@ -20,7 +20,7 @@ Every finding cites evidence. Every rejection stays visible. Every score is comp
 | **Rubric pieces** | Collapsible Auditor trail on the map plus a dedicated expanded Audit trail page (`10 raw findings → 6 confirmed.` in the fixture), exact formula line in FindingPanel and ScoreBreakdown, `Mark as fixed` + `Fix all issues` preview with `Fixed — preview only` labeling, instant update and restore |
 | **Evidence** | Real public GitHub API retrieval (profile, repositories, bounded READMEs) and SSRF-hardened portfolio page retrieval; LinkedIn content is never fetched or bypassed |
 | **Demo fallback** | User-triggered, always-labeled deterministic test fixture (fictional developer Maya Chen at fictional Northstar Robotics) |
-| **Tests** | 284 Vitest unit/integration tests; 14 Playwright browser tests in Chrome; Deno type-check of all five Edge Functions |
+| **Tests** | 284 Vitest unit/integration tests; 15 Playwright browser tests in Chrome; Deno type-check of all five Edge Functions |
 
 ---
 
@@ -409,9 +409,9 @@ Everything below was run in this environment (Windows, Node 25.7, Chrome install
 | Check | Result |
 |---|---|
 | `npm test` | **284 passed** across 12 files: input validation, specialist parsing/partial failures/concurrency, deterministic gate + citation normalization, duplicate collapse, Auditor decisions/fail-closed, correlation validation/dedupe, severity weights, multipliers, rating caps, What-If, fixture integrity, exposure report model, crystal map model, schema/security static checks |
-| `npm run test:e2e` | **14 passed** in Chrome: form validation, live-path submission with mocked `analyze-footprint` contract, rotating stage text, inline backend errors, partial banner, fixture labeling, Auditor expand/collapse, finding-index selection + back control, short map labels, raycast node selection, exact formulas, partner navigation, Mark as fixed + restore, Fix all issues, no hover popovers, drag rotate + wheel zoom, canvas disposal on New assessment, mobile + tablet overflow-free layouts |
+| `npm run test:e2e` | **15 passed** in Chrome: form validation, live-path submission with mocked `analyze-footprint` contract, rotating stage text, inline backend errors, partial banner, fixture labeling, Auditor expand/collapse, missing-source-reference resilience, finding-index selection + back control, short map labels, raycast node selection, exact formulas, partner navigation, Mark as fixed + restore, Fix all issues, no hover popovers, drag rotate + wheel zoom, canvas disposal on New assessment, mobile + tablet overflow-free layouts |
 | `npm run check:edge` | All five Edge Functions type-check under Deno |
-| `npm run build` | Production build succeeds; single bundle: JS 1,125.83 kB (~297.82 kB gzip), CSS 81.05 kB (~14.66 kB gzip), 93 modules |
+| `npm run build` | Production build succeeds; single bundle: JS 1,128.40 kB (~298.50 kB gzip), CSS 81.59 kB (~14.75 kB gzip), 94 modules |
 | Real public retrieval smoke test | `collectEvidence` against the live public GitHub API (`octocat`) and `https://example.com/` retrieved profile, repositories, README, and page text with expected refs and LinkedIn limitation |
 | Live hosted smoke test | Supabase schema applied, `analyze-footprint` deployed, secrets pushed, and a live Gemini 2.5 Flash assessment completed over HTTP in ~12s: 7 raw → 4 confirmed, 2 duplicate findings collapsed and preserved as rejected, 1 Auditor rejection, score 5.2 / 100 |
 | Local Deno HTTP smoke test | `analyze-footprint` returned `400` validation errors, `405` on GET, and `503` missing-config; `scoring` returned `401` without/with a wrong internal secret and `200` with the exact `42 + 6 → raw_total 48, total_score 6.4` result |
@@ -436,7 +436,7 @@ npm run preview       # serves dist/ on http://localhost:4173
 
 ```bash
 npm test                    # Vitest: 284 unit/integration/security/fixture tests
-npm run test:e2e            # Playwright + Chrome: 14 browser tests
+npm run test:e2e            # Playwright + Chrome: 15 browser tests
 npm run check:edge          # Deno type-check for all five Edge Functions
 npm run build               # Vite production build
 ```

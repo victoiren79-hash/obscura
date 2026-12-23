@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import ErrorBoundary from './ErrorBoundary.jsx';
 import FindingPanel from './FindingPanel.jsx';
 import {
   AGENT_CATEGORIES,
@@ -181,20 +182,40 @@ export default function FindingsPage({
 
         <section className="panel findings-detail" aria-label="Finding detail">
           {selectedFinding ? (
-            <FindingPanel
+            <ErrorBoundary
               key={selectedFinding.id}
-              finding={selectedFinding}
-              findingIndex={selectedIndex}
-              acceptedFindings={acceptedFindings}
-              correlations={correlations}
-              evidenceItem={selectedEvidence}
-              isFixed={selectedFixed}
-              allFixed={allFixed}
-              onToggleFixed={onToggleFixed}
-              onToggleAllFixed={onToggleAllFixed}
-              onSelectFinding={onSelectFinding}
-              onClearSelection={onClearSelection}
-            />
+              fallback={
+                <div className="finding-error" role="alert" data-testid="finding-error">
+                  <strong>This finding could not be displayed.</strong>
+                  <p>
+                    The rest of the assessment is still available. Select another finding or
+                    return to the register.
+                  </p>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => onClearSelection?.()}
+                  >
+                    Back to findings
+                  </button>
+                </div>
+              }
+            >
+              <FindingPanel
+                key={selectedFinding.id}
+                finding={selectedFinding}
+                findingIndex={selectedIndex}
+                acceptedFindings={acceptedFindings}
+                correlations={correlations}
+                evidenceItem={selectedEvidence}
+                isFixed={selectedFixed}
+                allFixed={allFixed}
+                onToggleFixed={onToggleFixed}
+                onToggleAllFixed={onToggleAllFixed}
+                onSelectFinding={onSelectFinding}
+                onClearSelection={onClearSelection}
+              />
+            </ErrorBoundary>
           ) : (
             <div className="findings-placeholder">
               <span className="empty-icon" aria-hidden="true">

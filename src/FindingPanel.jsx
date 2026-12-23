@@ -47,10 +47,41 @@ export default function FindingPanel({
   onSelectFinding,
   onClearSelection,
 }) {
-  const breakdown = getContributionBreakdown(finding, correlations);
-  const indexById = new Map(acceptedFindings.map((entry, index) => [entry.id, index]));
+  if (!finding || typeof finding !== 'object') {
+    return (
+      <div className="finding-error" role="alert" data-testid="finding-panel-error">
+        <strong>This finding could not be displayed.</strong>
+        <p>Select another finding or return to the register.</p>
+        <button type="button" className="text-button" onClick={() => onClearSelection?.()}>
+          Back to findings
+        </button>
+      </div>
+    );
+  }
 
-  const partnerPairs = correlations
+  const safeAccepted = Array.isArray(acceptedFindings)
+    ? acceptedFindings.filter((entry) => entry && typeof entry === 'object')
+    : [];
+  const safeCorrelations = Array.isArray(correlations)
+    ? correlations.filter((correlation) => correlation && typeof correlation === 'object')
+    : [];
+  const sourceReference =
+    typeof finding.source_reference === 'string' ? finding.source_reference.trim() : '';
+  const sourceType = sourceReference ? sourceReference.split(':')[0] || 'source' : 'source';
+  const claim =
+    typeof finding.claim === 'string' && finding.claim.trim()
+      ? finding.claim
+      : 'No claim text was recorded for this finding.';
+  const recommendedFix =
+    typeof finding.recommended_fix === 'string' && finding.recommended_fix.trim()
+      ? finding.recommended_fix
+      : 'No recommended fix was recorded for this finding.';
+  const agentLabel = AGENT_LABELS[finding.agent_category] ?? finding.agent_category ?? 'Unknown';
+
+  const breakdown = getContributionBreakdown(finding, safeCorrelations);
+  const indexById = new Map(safeAccepted.map((entry, index) => [entry.id, index]));
+
+  const partnerPairs = safeCorrelations
     .filter(
       (correlation) =>
         correlation.finding_id_a === finding.id || correlation.finding_id_b === finding.id,
@@ -62,7 +93,7 @@ export default function FindingPanel({
           : correlation.finding_id_a;
       return {
         correlation,
-        partner: acceptedFindings.find((entry) => entry.id === partnerId) ?? null,
+        partner: safeAccepted.find((entry) => entry.id === partnerId) ?? null,
       };
     })
     .filter((entry) => entry.partner);
@@ -92,12 +123,12 @@ export default function FindingPanel({
       <header className="finding-head">
         <div className="finding-head-main">
           <span className="eyebrow">Finding {displayIndex} · confirmed</span>
-          <h2 className="finding-claim">{finding.claim}</h2>
+          <h2 className="finding-claim">{claim}</h2>
           <div className="finding-tags">
             <span className={`agent-tag agent-tag-${finding.agent_category}`}>
-              {AGENT_LABELS[finding.agent_category] ?? finding.agent_category}
+              {agentLabel}
             </span>
-            <span className="source-type-tag">{finding.source_reference.split(':')[0]}</span>
+            <span className="source-type-tag">{sourceType}</span>
             {isFixed ? <span className="simulated-chip">Marked as fixed</span> : null}
           </div>
         </div>
@@ -108,7 +139,7 @@ export default function FindingPanel({
         <section className="finding-section">
           <h3 className="section-label">Source reference</h3>
           <code className="source-ref" data-testid="finding-source">
-            {finding.source_reference}
+            {sourceReference || 'No source reference recorded'}
           </code>
           {evidenceItem ? (
             <>
@@ -148,7 +179,7 @@ export default function FindingPanel({
 
         <section className="finding-section finding-fix">
           <h3 className="section-label">Recommended fix</h3>
-          <p className="fix-text">{finding.recommended_fix}</p>
+          <p className="fix-text">{recommendedFix}</p>
         </section>
 
         <section className="finding-section scoring-block">
@@ -258,14 +289,14 @@ export default function FindingPanel({
               Fixed — preview only
             </p>
           ) : null}
-          {acceptedFindings.length > 1 ? (
+          {safeAccepted.length > 1 ? (
             <button
               type="button"
               className="text-button fix-all-link"
               onClick={() => onToggleAllFixed?.()}
               data-testid="fix-all-from-panel"
             >
-              {allFixed ? 'Clear all fixed' : `Mark all ${acceptedFindings.length} as fixed`}
+              {allFixed ? 'Clear all fixed' : `Mark all ${safeAccepted.length} as fixed`}
             </button>
           ) : null}
         </section>
