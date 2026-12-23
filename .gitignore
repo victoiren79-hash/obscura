@@ -32,3 +32,5 @@ Obscura-Submission.pdf
 scripts-tmp/
 
 supabase/.temp/
+.vercel
+.env*

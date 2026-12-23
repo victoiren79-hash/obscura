@@ -3,6 +3,8 @@
 **Exposure intelligence for your own public footprint.**  
 See what your footprint reveals — and how individually harmless details connect into compound risk.
 
+**Live demo:** https://obscura-nine-chi.vercel.app/
+
 Obscura is an evidence-backed exposure correlation platform built for **SLAY HACKS 2026**. It takes four self-submitted inputs (LinkedIn URL, GitHub username, optional portfolio URL, optional bio), collects only public evidence it can actually retrieve, runs three specialist agents in parallel, challenges every finding with an independent Auditor, looks for compound correlations between accepted findings, scores what survives with deterministic code, and projects the result as an interactive Three.js crystal exposure map with a client-side fix preview (**Mark as fixed** / **Fix all issues**).
 
 Every finding cites evidence. Every rejection stays visible. Every score is computed by code, never by a model.
