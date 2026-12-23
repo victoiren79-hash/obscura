@@ -1,0 +1,287 @@
+/* ==========================================================================
+   CRYSTAL EXPOSURE MAP — glass findings orbiting the subject
+   ========================================================================== */
+
+.graph-stage {
+  height: var(--map-height);
+  min-height: 440px;
+  margin: 0 10px 10px;
+  border: 1px solid rgba(146, 178, 235, 0.12);
+  border-radius: 0;
+  overflow: hidden;
+  background: #03040a;
+}
+
+.exposure-map {
+  --map-void: #03040a;
+  --map-ink: #aeb9d6;
+  --map-dim: #56607d;
+  --map-path: #7c4dff;
+  --map-font: "Sora", "Segoe UI", system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: var(--map-void);
+  color: var(--map-ink);
+  font-family: var(--map-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.exposure-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 45%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.exposure-map canvas {
+  display: block;
+}
+
+.graph-canvas-host.map-canvas-host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.map-canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-leads {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.map-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.exposure-map .tag {
+  position: absolute;
+  height: 36px;
+  max-width: min(160px, 42vw);
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #c4cde6;
+  font-family: var(--map-font);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  text-align: left;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
+  pointer-events: auto;
+  transition: opacity 0.25s, color 0.25s;
+}
+
+.exposure-map .tag span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exposure-map .tag i {
+  display: flex;
+  gap: 3px;
+  margin-top: 7px;
+}
+
+.exposure-map .tag b {
+  width: 11px;
+  height: 2px;
+  background: #232a42;
+}
+
+.exposure-map .tag b.f {
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+}
+
+.exposure-map .tag.left {
+  text-align: right;
+}
+
+.exposure-map .tag.left i {
+  justify-content: flex-end;
+}
+
+.exposure-map .tag:hover,
+.exposure-map .tag.on {
+  color: #e3e9fb;
+  font-weight: 500;
+}
+
+.exposure-map .tag:focus-visible {
+  outline: 1px solid var(--c);
+  outline-offset: 3px;
+}
+
+.exposure-map .tag.faded {
+  opacity: 0.25;
+}
+
+.exposure-map .tag.fixed span {
+  text-decoration: line-through;
+}
+
+.exposure-map .tag.tag-you {
+  cursor: default;
+  pointer-events: none;
+}
+
+.map-legend {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  max-width: calc(100% - 36px);
+  color: var(--map-dim);
+  font-family: var(--map-font);
+  font-size: 11.5px;
+  font-weight: 300;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.map-legend-swatch {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+}
+
+.map-legend-low {
+  background: #0fa3a3;
+}
+
+.map-legend-medium {
+  background: #2f5bff;
+}
+
+.map-legend-high {
+  background: #d0105a;
+}
+
+.map-legend-path {
+  background: #7c4dff;
+}
+
+/* --- Empty + WebGL fallback ---------------------------------------------- */
+
+.graph-empty,
+.graph-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px;
+  background: rgba(3, 4, 10, 0.94);
+  color: var(--map-ink);
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+.graph-empty p,
+.graph-fallback p {
+  max-width: 420px;
+  margin: 0;
+  color: #8195b8;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.graph-fallback {
+  align-items: flex-start;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.graph-fallback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graph-fallback-list button {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(146, 178, 235, 0.14);
+  border-radius: 0;
+  background: rgba(13, 23, 44, 0.8);
+  color: #b6c5e2;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.graph-fallback-list button.is-selected {
+  border-color: #7c4dff;
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .exposure-map .tag {
+    max-width: 126px;
+    font-size: 11.5px;
+    line-height: 17px;
+  }
+
+  .exposure-map .tag i {
+    margin-top: 5px;
+  }
+
+  .map-legend {
+    left: 14px;
+    bottom: 12px;
+    gap: 5px 12px;
+    max-width: calc(100% - 28px);
+    font-size: 10.5px;
+  }
+}

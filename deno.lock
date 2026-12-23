@@ -1,0 +1,26 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@supabase/supabase-js@2": "2.120.1"
+  },
+  "jsr": {
+    "@supabase/supabase-js@2.120.1": {
+      "integrity": "3256530d41b8d7be1f621b13c75e7771a9e4a329f44788b8ecaec04c3a812600"
+    }
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@playwright/test@^1.66.1",
+        "npm:@supabase/supabase-js@^2.120.1",
+        "npm:@types/node@^26.6.12",
+        "npm:@vitejs/plugin-react@^6.3.1",
+        "npm:react-dom@^19.3.1",
+        "npm:react@^19.3.1",
+        "npm:three@0.188",
+        "npm:vite@^8.4.5",
+        "npm:vitest@^4.1.12"
+      ]
+    }
+  }
+}

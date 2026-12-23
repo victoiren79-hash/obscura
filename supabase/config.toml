@@ -1,0 +1,21 @@
+project_id = "obscura"
+
+# Public entrypoint called by the browser. It is intentionally reachable with the
+# public anon/publishable key; all database and LLM access happens server-side.
+[functions.analyze-footprint]
+verify_jwt = false
+
+# Helper functions are additionally gated by the server-only
+# OBSCURA_INTERNAL_SECRET header (x-obscura-internal-secret). They are not used
+# by the browser and must never be exposed as unauthenticated LLM proxies.
+[functions.specialist-agents]
+verify_jwt = false
+
+[functions.auditor]
+verify_jwt = false
+
+[functions.correlation]
+verify_jwt = false
+
+[functions.scoring]
+verify_jwt = false

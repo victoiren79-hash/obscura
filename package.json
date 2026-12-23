@@ -1,0 +1,29 @@
+{
+  "name": "obscura",
+  "version": "4.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Obscura \u2014 evidence-backed exposure intelligence for your own public footprint.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check:edge": "npx --yes deno check supabase/functions/analyze-footprint/index.ts supabase/functions/specialist-agents/index.ts supabase/functions/auditor/index.ts supabase/functions/correlation/index.ts supabase/functions/scoring/index.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
+  }
+}

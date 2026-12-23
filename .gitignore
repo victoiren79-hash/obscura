@@ -1,0 +1,34 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Local environment files — never commit credentials.
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+!supabase/.env.example
+supabase/functions/.env
+supabase/functions/.env.*
+!supabase/functions/.env.example
+
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vite/
+.idea/
+.vscode/
+
+# Devpost submission assets — local only, never commit or push
+devpost.md
+thumbnail.png
+Obscura-Submission.pdf
+scripts-tmp/
+
+supabase/.temp/
